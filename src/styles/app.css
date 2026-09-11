@@ -1,0 +1,224 @@
+.app {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: grid;
+  /* Barra · franja de aviso (si hay) · contenido. Cada hijo va a su fila fija:
+     sin esto la franja se queda con la fila 1fr y tapa toda la pantalla. */
+  grid-template-rows: auto auto 1fr;
+}
+.app > .topbar {
+  grid-row: 1;
+}
+/* Todas las franjas en un contenedor: si hubiera varias sueltas, compartirían
+   la fila 2 y se encimarían. */
+.app > .bandas {
+  grid-row: 2;
+}
+.app > .stage {
+  grid-row: 3;
+}
+
+/* ---------- Barra superior ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  padding: 0.45rem var(--edge);
+  background: linear-gradient(180deg, var(--bg-2), transparent);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+.brand h1 {
+  font-size: clamp(1.1rem, 0.8rem + 0.8vw, 1.6rem);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.brand-mark {
+  width: 10px;
+  height: 26px;
+  flex: none;
+  background: var(--marca);
+  transform: skewX(-14deg);
+  box-shadow: 14px 0 0 -4px var(--alerta);
+}
+
+.tabs {
+  display: flex;
+  gap: 2px;
+  margin-inline: auto;
+}
+.tab {
+  background: transparent;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  padding: 0.45rem 1.5rem;
+  color: var(--dim);
+  font-size: 1rem;
+  letter-spacing: 0.14em;
+}
+.tab:hover {
+  background: transparent;
+  color: var(--text);
+}
+.tab.is-active {
+  color: var(--marca);
+  border-bottom-color: var(--marca);
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+.topbar-actions button {
+  font-size: 0.75rem;
+  color: var(--dim);
+}
+
+.stage {
+  min-height: 0;
+  position: relative;
+}
+
+/* ---------- Utilidades ---------- */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-2);
+}
+.empty {
+  color: var(--faint);
+  font-size: 0.85rem;
+  padding: 0.9rem;
+  text-align: center;
+}
+
+/* En la ventana de proyección el conmutador va apartado, no molesta al público */
+.app.is-proyeccion .topbar {
+  position: relative;
+}
+.proy-tema {
+  position: absolute;
+  right: var(--edge);
+  opacity: 0.35;
+  font-size: 0.9rem;
+}
+.proy-tema:hover {
+  opacity: 1;
+}
+
+/* --- Acceso y avisos --- */
+.cargando {
+  height: 100%;
+  background: var(--bg);
+}
+
+/* Franja de alerta bajo la barra: sin servidor, link vencido, sin conexión */
+.banda {
+  margin: 0;
+  padding: 0.45rem var(--edge);
+  background: var(--alerta);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* Rechazo del servidor: aparece abajo y se va solo */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom) + 1rem);
+  transform: translateX(-50%);
+  z-index: 60;
+  max-width: min(92vw, 34rem);
+  margin: 0;
+  padding: 0.6rem 1rem;
+  background: var(--alerta);
+  color: var(--ink);
+  font-weight: 600;
+  border-radius: var(--r);
+  box-shadow: 0 10px 30px -8px var(--shadow);
+  animation: toast-in var(--slow) var(--ease);
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 0.6rem);
+  }
+}
+
+.bandas {
+  display: flex;
+  flex-direction: column;
+}
+.banda {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 0.8rem;
+}
+.banda button {
+  padding: 0.2rem 0.75rem;
+  font-size: 0.78rem;
+  color: inherit;
+  background: transparent;
+  border-color: currentColor;
+}
+.banda button:hover:not(:disabled) {
+  background: color-mix(in oklch, currentColor 16%, transparent);
+  border-color: currentColor;
+}
+/* Buenas noticias: torneo creado */
+.banda-ok {
+  background: var(--marca);
+}
+/* Informativa: hay una copia para restaurar */
+.banda-info {
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 500;
+  border-bottom: 1px solid var(--line);
+}
+
+/* --- Crear torneo (primer ingreso) --- */
+.crear {
+  height: 100%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.9rem;
+  padding: var(--gap);
+  text-align: center;
+}
+.crear h2 {
+  font-size: clamp(1.5rem, 1rem + 2vw, 2.6rem);
+  max-width: 22ch;
+}
+.crear p {
+  margin: 0;
+  max-width: 44ch;
+  color: var(--dim);
+  line-height: 1.45;
+}
+.crear .crear-error {
+  color: var(--alerta);
+}

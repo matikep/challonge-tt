@@ -1,0 +1,6 @@
+node_modules
+dist
+.DS_Store
+.torneo.json
+.claves.json
+*.tmp

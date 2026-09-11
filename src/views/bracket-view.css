@@ -1,0 +1,116 @@
+.bv {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr minmax(280px, 320px);
+  gap: var(--gap);
+  padding: var(--edge);
+  min-height: 0;
+}
+.bv-tree {
+  min-width: 0;
+  min-height: 0;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+/* Columna, NO grid de filas fijas: los paneles traen min-height:0 y un grid
+   los comprime por debajo de su contenido, que entonces se desborda encima del
+   panel siguiente (las dos mesas se pisaban con "Próximos partidos").
+   Con flex + flex:none cada panel conserva su alto y el sidebar se desplaza. */
+.bv-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.bv-side > .panel {
+  flex: none;
+}
+
+.bv-empty {
+  height: 100%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 0.4rem;
+  color: var(--dim);
+}
+.bv-empty h2 {
+  font-size: clamp(1.4rem, 1rem + 1.6vw, 2.2rem);
+  color: var(--text);
+}
+.bv-empty strong {
+  color: var(--marca);
+}
+
+/* Proyectores 4:3 (y cualquier pantalla poco apaisada).
+   El cuadro es MUY ancho, así que en 4:3 conviene darle todo el ancho y mandar
+   los paneles abajo como franja. A 1024x768 el cuadro pasa de escala 0.46 (dos
+   columnas) a ~0.52, y sobre todo deja de necesitar scroll. */
+@media (max-aspect-ratio: 7 / 5) and (min-width: 800px) {
+  .bv {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr minmax(0, 34vh);
+  }
+  .bv-side {
+    display: grid;
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr) minmax(0, 1.5fr);
+    overflow: hidden;
+  }
+  .bv-side > .panel {
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .bv-side .scroll {
+    overflow-y: auto;
+    min-height: 0;
+    max-height: none;
+  }
+  /* En franja no entran las medallas con subtítulo; la lista se desplaza */
+  .medal-sub {
+    display: none;
+  }
+  .bv-side .medals ul {
+    overflow-y: auto;
+    min-height: 0;
+    scrollbar-width: thin;
+  }
+}
+
+/* Ventana angosta de verdad: todo apilado, uno tras otro.
+   Acá el sidebar NO puede ser un grid de alto fijo: los paneles traen
+   min-height:0 (lo necesitan para el scroll interno en pantalla ancha) y el
+   grid los aplastaría hasta dejar sólo el encabezado. */
+@media (max-width: 800px) {
+  .bv {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(320px, 1fr) auto;
+    overflow-y: auto;
+  }
+  .bv-side {
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+  }
+  .bv-side > .panel {
+    min-height: auto;
+    flex: none;
+  }
+  .bv-side .scroll {
+    overflow: visible;
+  }
+}
+
+/* Ventana de proyección: sólo el cuadro, a toda la pantalla. */
+.bv.is-solo {
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+}
+.app.is-proyeccion .topbar {
+  justify-content: center;
+}

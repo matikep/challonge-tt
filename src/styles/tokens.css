@@ -1,0 +1,95 @@
+/* Paleta azul del torneo.
+     acento    #0780c3   oklch(57.6% 0.137 243)
+     secundario #30b2de  oklch(71.4% 0.124 226)
+     texto     #1f2d3d   oklch(29.2% 0.035 252)
+     texto suave #5b6577 oklch(50.5% 0.031 262)
+     superficie #f6f8fb  oklch(97.8% 0.005 258)
+   El rojo de eliminación es el de la bandera (#d52b1e), que además sirve de
+   alerta y acompaña al torneo de Fiestas Patrias.
+
+   Los acentos NO son el mismo valor en los dos temas: sobre blanco hay que
+   oscurecerlos y sobre el fondo oscuro hay que aclararlos, si no no se leen. */
+
+/* ---------- Tema oscuro (por defecto) ---------- */
+:root {
+  --bg: oklch(15% 0.025 252);
+  --bg-2: oklch(18% 0.028 252);
+  --surface: oklch(23% 0.03 252);
+  --surface-2: oklch(28% 0.032 252);
+  --line: oklch(35% 0.028 252);
+  --text: oklch(96% 0.006 252);
+  --dim: oklch(72% 0.02 252);
+  --faint: oklch(60% 0.022 252);
+
+  /* Semántica: cada color significa una cosa */
+  --marca: oklch(72% 0.13 243); /* acento: winners, acciones, campeón */
+  --marca-2: oklch(78% 0.11 226); /* secundario: gran final */
+  --vivo: oklch(80% 0.135 73); /* partido en curso */
+  --alerta: oklch(70% 0.19 28); /* losers bracket, eliminación, errores */
+
+  --ink: oklch(15% 0.025 252); /* texto sobre los acentos */
+
+  /* Versiones translúcidas: fondos de fila, halos, pulsos */
+  --marca-soft: oklch(72% 0.13 243 / 0.12);
+  --marca-halo: oklch(72% 0.13 243 / 0.28);
+  --marca-halo-sm: oklch(72% 0.13 243 / 0.2);
+  --marca-wash: oklch(72% 0.13 243 / 0.16);
+  --marca-deep: oklch(52% 0.13 243); /* sombra dura del botón de sorteo */
+  --vivo-soft: oklch(80% 0.135 73 / 0.1);
+  --vivo-halo: oklch(80% 0.135 73 / 0.5);
+  --vivo-halo-0: oklch(80% 0.135 73 / 0);
+  --alerta-halo: oklch(70% 0.19 28 / 0.2);
+
+  /* Atmósfera y profundidad */
+  --glow: oklch(32% 0.06 243 / 0.5);
+  --texture: oklch(100% 0 0 / 0.012);
+  --scrim: oklch(10% 0.03 252 / 0.72);
+  --shadow: oklch(0% 0 0 / 0.7);
+
+  --display: "Anton", "Arial Narrow", sans-serif;
+  --ui: "Barlow Condensed", "Helvetica Neue", sans-serif;
+
+  --r: 3px;
+  /* --edge: pegado al borde de la pantalla. --gap: aire entre paneles. */
+  --edge: clamp(0.3rem, 0.15rem + 0.3vw, 0.55rem);
+  --gap: clamp(0.45rem, 0.3rem + 0.4vw, 0.8rem);
+  --fast: 140ms;
+  --slow: 420ms;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---------- Tema claro ---------- */
+:root[data-tema="claro"] {
+  --bg: oklch(97.8% 0.005 258); /* #f6f8fb */
+  --bg-2: oklch(95% 0.007 258);
+  --surface: oklch(100% 0 0);
+  --surface-2: oklch(97% 0.005 258);
+  --line: oklch(88% 0.009 258);
+  --text: oklch(29.2% 0.035 252); /* #1f2d3d */
+  --dim: oklch(42% 0.03 258);
+  --faint: oklch(50.5% 0.031 262); /* #5b6577 */
+
+  /* Oscurecidos respecto al hex del acento: tienen que servir de TEXTO
+     sobre blanco y de FONDO con texto blanco encima. Ambos piden 4.5:1. */
+  --marca: oklch(50% 0.14 243);
+  --marca-2: oklch(53% 0.115 226);
+  --vivo: oklch(50% 0.13 62);
+  --alerta: oklch(50% 0.2 28);
+
+  --ink: oklch(99% 0 0); /* sobre acentos oscuros, el texto va blanco */
+
+  --marca-soft: oklch(50% 0.14 243 / 0.1);
+  --marca-halo: oklch(50% 0.14 243 / 0.3);
+  --marca-halo-sm: oklch(50% 0.14 243 / 0.2);
+  --marca-wash: oklch(50% 0.14 243 / 0.12);
+  --marca-deep: oklch(36% 0.12 243);
+  --vivo-soft: oklch(50% 0.13 62 / 0.1);
+  --vivo-halo: oklch(50% 0.13 62 / 0.45);
+  --vivo-halo-0: oklch(50% 0.13 62 / 0);
+  --alerta-halo: oklch(50% 0.2 28 / 0.22);
+
+  --glow: oklch(91% 0.032 230 / 0.7); /* #cde6f3, azul suave */
+  --texture: oklch(0% 0 0 / 0.02);
+  --scrim: oklch(40% 0.03 252 / 0.4);
+  --shadow: oklch(50% 0.03 252 / 0.28);
+}

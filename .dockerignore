@@ -1,0 +1,9 @@
+node_modules
+dist
+.git
+.claude
+.torneo.json
+.claves.json
+*.tmp
+*.log
+.DS_Store

@@ -1,0 +1,142 @@
+@import "./tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+/* Una sola palanca para el tamaño de toda la interfaz: rem cuelga de html. */
+html {
+  font-size: 18px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--ui);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+/* Textura sutil de fondo: evita el plano gris de plantilla */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(120% 80% at 50% -20%, var(--glow), transparent 60%),
+    repeating-linear-gradient(-45deg, var(--texture) 0 2px, transparent 2px 9px);
+}
+
+h1,
+h2,
+h3,
+.display {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 0.45rem 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition:
+    background var(--fast),
+    border-color var(--fast),
+    transform var(--fast);
+}
+button:hover:not(:disabled) {
+  background: var(--line);
+  border-color: var(--dim);
+}
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+button.primary {
+  background: var(--marca);
+  border-color: var(--marca);
+  color: var(--ink);
+}
+button.primary:hover:not(:disabled) {
+  filter: brightness(1.12);
+  background: var(--marca);
+}
+button.ghost {
+  background: transparent;
+}
+button.danger:hover:not(:disabled) {
+  background: var(--alerta);
+  border-color: var(--alerta);
+  color: var(--ink);
+}
+
+:where(button, input, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--marca-2);
+  outline-offset: 2px;
+}
+
+input,
+select {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 0.45rem 0.7rem;
+}
+input:focus,
+select:focus {
+  border-color: var(--marca-2);
+}
+
+.eyebrow {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  /* --dim y no --faint: es el rótulo de cada sección, no decoración.
+     Con --faint quedaba en 2.4:1 sobre el fondo del encabezado. */
+  color: var(--dim);
+}
+
+.scroll {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

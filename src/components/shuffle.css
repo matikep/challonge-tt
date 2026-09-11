@@ -1,0 +1,108 @@
+.shuffle {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 1rem;
+  padding: clamp(1rem, 3vh, 2.5rem);
+  background: radial-gradient(90% 70% at 50% 0%, var(--bg-2), var(--bg) 70%);
+  animation: shuffle-in var(--slow) var(--ease);
+}
+
+@keyframes shuffle-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.shuffle-head {
+  text-align: center;
+}
+.shuffle-head h2 {
+  font-size: clamp(1.6rem, 1rem + 2.4vw, 3.2rem);
+  color: var(--marca);
+}
+
+.shuffle-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: center;
+  justify-content: center;
+  gap: clamp(0.5rem, 1.4vh, 1.1rem) clamp(1.5rem, 5vw, 5rem);
+  width: min(1400px, 100%);
+  margin-inline: auto;
+  min-height: 0;
+}
+@media (max-width: 720px) {
+  .shuffle-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.shuffle-pair {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 3px;
+  padding-left: 2.6rem;
+}
+.shuffle-num {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--display);
+  font-size: clamp(1.4rem, 1rem + 1.2vw, 2.4rem);
+  color: var(--faint);
+  grid-column: 1;
+}
+.shuffle-slot {
+  grid-column: 2;
+  padding: clamp(0.3rem, 0.8vh, 0.6rem) 0.8rem;
+  background: var(--surface);
+  border-left: 3px solid var(--line);
+  font-weight: 600;
+  font-size: clamp(0.95rem, 0.75rem + 0.7vw, 1.5rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--faint);
+  filter: blur(0.4px);
+}
+.shuffle-slot.is-fixed {
+  color: var(--text);
+  border-left-color: var(--marca);
+  background: var(--surface-2);
+  filter: none;
+  animation: lock-in 320ms var(--ease);
+}
+.shuffle-slot.is-bye {
+  color: var(--faint);
+  border-left-color: var(--faint);
+  font-style: italic;
+}
+
+@keyframes lock-in {
+  0% {
+    transform: scale(1.06) translateX(6px);
+    background: var(--marca);
+    color: var(--ink);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+.shuffle-foot {
+  text-align: center;
+  color: var(--dim);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}

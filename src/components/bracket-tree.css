@@ -1,0 +1,226 @@
+/* El cuadro se escala para entrar en pantalla, así que la letra que se LEE es
+   `font-size × escala`. La escala la limita el ancho natural, y ese ancho es
+   tarjetas + separaciones. Achicar las separaciones y las tarjetas sube la
+   escala; subir la letra dentro de la tarjeta no cambia el ancho. Las dos cosas
+   juntas son lo que hace legible el cuadro. */
+.bt-fit {
+  /* Sobra ancho y falta alto: las tarjetas se quedan anchas (nombres largos
+     sin cortar) y lo que se aprieta es el alto de fila. */
+  --bt-card-w: 176px;
+  --bt-gap-x: 24px; /* antes 42 */
+  --bt-gap-y: 3px;
+  position: relative;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+.bt-inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: top left;
+  display: flex;
+  align-items: center;
+  gap: var(--bt-gap-x);
+  padding: 6px;
+}
+
+.bt-stacks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bt-links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 0;
+}
+.bt-links path {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+
+.bt-bracket {
+  position: relative;
+  z-index: 1;
+}
+.bt-label {
+  font-size: 0.94rem;
+  letter-spacing: 0.3em;
+  color: var(--faint);
+  margin-bottom: 4px;
+  padding-left: 2px;
+  border-left: 3px solid var(--line);
+  padding-left: 8px;
+}
+.bt-w .bt-label {
+  border-left-color: var(--marca);
+  color: var(--marca);
+}
+.bt-l .bt-label {
+  border-left-color: var(--alerta);
+  color: var(--alerta);
+}
+.bt-gf .bt-label {
+  border-left-color: var(--marca-2);
+  color: var(--marca-2);
+}
+
+.bt-rounds {
+  display: flex;
+  gap: var(--bt-gap-x);
+}
+.bt-round {
+  display: flex;
+  flex-direction: column;
+}
+.bt-round-title {
+  font-size: 0.86rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--faint);
+  margin: 0 0 4px;
+  white-space: nowrap;
+}
+.bt-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: var(--bt-gap-y);
+}
+.bt-col-gf {
+  gap: 18px;
+  justify-content: center;
+}
+.bt-gf-slot {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Llave ---------- */
+.match {
+  position: relative;
+  width: var(--bt-card-w);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition:
+    border-color var(--fast),
+    transform var(--fast);
+}
+.match.is-empty {
+  visibility: hidden;
+}
+.match.is-waiting {
+  opacity: 0.5;
+}
+.match.is-bye {
+  opacity: 0.62;
+  border-style: dashed;
+}
+.match.is-ready {
+  border-color: var(--marca);
+  box-shadow: 0 0 0 1px var(--marca-halo);
+}
+.match.is-click {
+  cursor: pointer;
+}
+.match.is-click:hover {
+  transform: translateX(2px);
+  border-color: var(--marca-2);
+}
+
+.match.is-live {
+  border-color: var(--vivo);
+  animation: live-pulse 1.9s ease-in-out infinite;
+}
+@keyframes live-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--vivo-halo);
+  }
+  50% {
+    box-shadow: 0 0 0 5px var(--vivo-halo-0);
+  }
+}
+
+.match-mesa {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  background: var(--vivo);
+  color: var(--ink);
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 1px 5px;
+  border-radius: 0 var(--r) 0 var(--r);
+}
+
+.ms {
+  display: grid;
+  grid-template-columns: 3px 1fr auto;
+  align-items: center;
+  gap: 6px;
+  padding: 1px 6px 1px 0;
+  min-height: 26px;
+}
+.ms + .ms {
+  border-top: 1px solid var(--bg);
+}
+.ms-bar {
+  height: 100%;
+  min-height: 18px;
+}
+.ms-name {
+  font-size: 1.25rem;
+  /* line-height 1: el interlineado por defecto reservaba ~4px por fila que no
+     usa ninguna letra, y el alto es justo lo que limita la escala del cuadro. */
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ms-name i {
+  color: var(--faint);
+  font-style: italic;
+  text-transform: none;
+  font-weight: 400;
+}
+.ms-score {
+  font-family: var(--display);
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--dim);
+  min-width: 1ch;
+  text-align: right;
+}
+
+.ms.is-win {
+  background: var(--marca-soft);
+}
+.ms.is-win .ms-name {
+  color: var(--marca);
+  font-weight: 700;
+}
+.ms.is-win .ms-score {
+  color: var(--marca);
+}
+.ms.is-lose .ms-name,
+.ms.is-lose .ms-score {
+  color: var(--faint);
+}
